@@ -1,12 +1,9 @@
-FROM node:lts AS base
+FROM node:26.15.0-slim AS build
 WORKDIR /app
 
-FROM base AS deps
-COPY package*.json ./
-RUN npm install
+COPY package.json package-lock.json ./
+RUN npm ci --include=dev
 
-FROM base AS build
-COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN npm run build
 
