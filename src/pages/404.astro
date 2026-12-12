@@ -1,0 +1,19 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import { getHomePermalink } from '~/utils/permalinks';
+
+const metadata = {
+  title: '页面未找到',
+  description: '这个网址没有对应的工具页面。你可以返回工具目录继续浏览。',
+  robots: { index: false },
+};
+---
+
+<Layout metadata={metadata}>
+  <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+    <p class="mb-3 font-mono text-accent">404</p>
+    <h1 class="text-4xl font-bold text-heading">页面未找到</h1>
+    <p class="mt-4 text-muted">请检查网址，或返回工具目录。</p>
+    <a href={getHomePermalink()} class="btn-primary mt-7">返回工具目录</a>
+  </div>
+</Layout>

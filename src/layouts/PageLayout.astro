@@ -1,0 +1,46 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import Header from '~/components/widgets/Header.astro';
+import { APP_BLOG, SITE } from 'astrowind:config';
+
+import { headerData } from '~/navigation';
+
+import type { MetaData } from '~/types';
+import { getHomePermalink } from '~/utils/permalinks';
+
+export interface Props {
+  metadata?: MetaData;
+}
+
+const { metadata } = Astro.props;
+---
+
+<Layout metadata={metadata}>
+  <slot name="head" slot="head" />
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-page focus:p-3"
+  >
+    跳到主要内容
+  </a>
+  <slot name="announcement" />
+  {
+    Astro.slots.has('header') ? (
+      <slot name="header" />
+    ) : (
+      <Header {...headerData} isSticky showRssFeed={APP_BLOG.isEnabled} showToggleTheme />
+    )
+  }
+  <main id="main-content" tabindex="-1" class="flex-1 scroll-mt-24">
+    <slot />
+  </main>
+  <slot name="footer">
+    <footer class="border-t border-(--tool-border)">
+      <div class="mx-auto flex max-w-6xl items-center px-4 py-3 text-sm sm:px-6">
+        <a href={getHomePermalink()} class="inline-flex min-h-11 items-center text-muted hover:text-accent">
+          {SITE.name}
+        </a>
+      </div>
+    </footer>
+  </slot>
+</Layout>

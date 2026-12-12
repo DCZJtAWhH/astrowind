@@ -1,0 +1,77 @@
+---
+import { Icon } from 'astro-icon/components';
+import { I18N, METADATA, SITE } from 'astrowind:config';
+
+import StructuredData from '~/components/common/StructuredData.astro';
+import { passwordGenerator } from '~/data/tools';
+import Layout from '~/layouts/PageLayout.astro';
+import { getCanonical, getHomePermalink, getPermalink } from '~/utils/permalinks';
+
+const siteUrl = String(getCanonical(getHomePermalink()));
+const metadata = { title: SITE.name, description: METADATA.description, ignoreTitleTemplate: true };
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${siteUrl}#website`,
+  name: SITE.name,
+  url: siteUrl,
+  description: METADATA.description,
+  inLanguage: I18N.language,
+};
+---
+
+<Layout metadata={metadata}>
+  <StructuredData slot="head" schema={structuredData} />
+  <div class="mx-auto max-w-6xl px-4 pt-9 pb-14 sm:px-6 md:pt-14 md:pb-20">
+    <section
+      aria-labelledby="site-title"
+      class="directory-hero relative isolate overflow-hidden rounded-3xl bg-[#10392d] px-6 py-12 text-white motion-safe:animate-fade sm:px-10 md:px-14 md:py-17"
+    >
+      <div class="relative max-w-2xl">
+        <h1 id="site-title" class="text-4xl leading-tight font-bold tracking-tight sm:text-5xl md:text-6xl">
+          {SITE.name}
+        </h1>
+        <p class="mt-5 max-w-md text-base leading-relaxed text-emerald-50/85 sm:text-lg">
+          在浏览器里处理日常小任务。用密码生成器自定义字符和长度，一次生成十条密码。
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="tool-directory" class="mt-11 md:mt-14">
+      <h2 id="tool-directory" class="text-2xl font-semibold text-heading">工具目录</h2>
+      <ul class="mt-5">
+        <li>
+          <a
+            href={getPermalink(passwordGenerator.path)}
+            class="group grid grid-cols-[auto_1fr_auto] items-center gap-3 rounded-2xl border border-(--tool-border) bg-(--tool-surface) p-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-safe:transition-[transform,box-shadow] hover:shadow-sm motion-safe:hover:-translate-y-0.5 sm:gap-5 sm:p-6"
+          >
+            <span class="grid size-11 place-items-center rounded-xl bg-(--tool-inset) text-accent sm:size-13">
+              <Icon name="tabler:key" class="size-6" aria-hidden="true" />
+            </span>
+            <span>
+              <span class="block text-lg font-semibold text-heading">{passwordGenerator.name}</span>
+              <span class="mt-1 block text-sm leading-relaxed text-muted"
+                >设置长度、必含字符和排除字符，批量生成密码。</span
+              >
+            </span>
+            <Icon name="tabler:arrow-right" class="size-5 text-accent" aria-hidden="true" />
+          </a>
+        </li>
+      </ul>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .directory-hero::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      radial-gradient(ellipse at 82% 25%, #34735b 0%, transparent 52%),
+      repeating-linear-gradient(90deg, transparent 0 29px, #b6efd51c 29px 30px),
+      repeating-linear-gradient(0deg, transparent 0 29px, #b6efd51c 29px 30px);
+    mask-image: linear-gradient(90deg, transparent 25%, black 78%);
+    content: '';
+  }
+</style>

@@ -1,0 +1,59 @@
+---
+// Font family is provided by Astro's native Fonts API (see `fonts` in
+// astro.config.ts and <Font /> in Layout.astro), exposed as `--font-inter`.
+// To switch typefaces, change the `fonts` entry and repoint `--aw-font-*` below.
+---
+
+<style is:inline>
+  :root {
+    color-scheme: light;
+    --aw-font-sans: var(--font-inter);
+    --aw-font-serif: var(--font-inter);
+    --aw-font-heading: var(--font-inter);
+
+    --aw-color-primary: #00654e;
+    --aw-color-secondary: #004d3c;
+    --aw-color-accent: #00654e;
+    --aw-color-link: #00654e;
+
+    --aw-color-text-heading: #142823;
+    --aw-color-text-default: #263a34;
+    --aw-color-text-muted: #4e625c;
+    --aw-color-bg-page: #f6f8f5;
+    --tool-surface: #fff;
+    --tool-border: #d9e3dc;
+    --tool-inset: #eef4ef;
+
+    --aw-color-bg-page-dark: rgb(8 9 10);
+
+    ::selection {
+      background-color: #c6e9d8;
+    }
+  }
+
+  .dark {
+    color-scheme: dark;
+    --aw-font-sans: var(--font-inter);
+    --aw-font-serif: var(--font-inter);
+    --aw-font-heading: var(--font-inter);
+
+    --aw-color-primary: #00654e;
+    --aw-color-secondary: #004d3c;
+    --aw-color-accent: #7bdfb7;
+    --aw-color-link: #7bdfb7;
+
+    --aw-color-text-heading: #effaf3;
+    --aw-color-text-default: #dbeae1;
+    --aw-color-text-muted: #abc0b5;
+    --aw-color-bg-page: #111e19;
+    --aw-color-bg-page-dark: #111e19;
+    --tool-surface: #172720;
+    --tool-border: #33483e;
+    --tool-inset: #101e18;
+
+    ::selection {
+      background-color: black;
+      color: snow;
+    }
+  }
+</style>
